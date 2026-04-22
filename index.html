@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-M9DMQ9HG');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8">
+<title>Contact Form</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+/* Header */
+header {
+    background: #007bff;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+/* Form Container */
+.container {
+    width: 50%;
+    margin: 40px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* Input */
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+}
+
+/* Error */
+.error {
+    color: red;
+    font-size: 13px;
+}
+
+/* Button */
+button {
+    margin-top: 15px;
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    width: 100%;
+}
+
+/* Footer */
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+</style>
+
+</head>
+
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M9DMQ9HG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- Header -->
+<header>
+    <h1>My Website</h1>
+</header>
+
+<!-- Form -->
+<div class="container">
+    <h2>Contact Us</h2>
+
+    <form id="contactForm">
+
+        <label>Name</label>
+        <input type="text" id="name">
+        <div class="error" id="nameError"></div>
+
+        <label>Email</label>
+        <input type="text" id="email">
+        <div class="error" id="emailError"></div>
+
+        <label>Mobile</label>
+        <input type="text" id="mobile">
+        <div class="error" id="mobileError"></div>
+
+        <label>Subject</label>
+        <input type="text" id="subject">
+        <div class="error" id="subjectError"></div>
+
+        <label>Message</label>
+        <textarea id="message"></textarea>
+        <div class="error" id="messageError"></div>
+
+        <button type="submit">Submit</button>
+
+    </form>
+</div>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 My Website</p>
+</footer>
+
+<!-- Validation Script -->
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let isValid = true;
+
+    // values
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let mobile = document.getElementById("mobile").value.trim();
+    let subject = document.getElementById("subject").value.trim();
+    let message = document.getElementById("message").value.trim();
+
+    // clear errors
+    document.getElementById("nameError").innerText = "";
+    document.getElementById("emailError").innerText = "";
+    document.getElementById("mobileError").innerText = "";
+    document.getElementById("subjectError").innerText = "";
+    document.getElementById("messageError").innerText = "";
+
+    // name
+    if (name === "") {
+        document.getElementById("nameError").innerText = "Name is required";
+        isValid = false;
+    }
+
+    // email
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (email === "") {
+        document.getElementById("emailError").innerText = "Email is required";
+        isValid = false;
+    } else if (!email.match(emailPattern)) {
+        document.getElementById("emailError").innerText = "Invalid email";
+        isValid = false;
+    }
+
+    // mobile
+    let mobilePattern = /^[0-9]{10}$/;
+    if (mobile === "") {
+        document.getElementById("mobileError").innerText = "Mobile is required";
+        isValid = false;
+    } else if (!mobile.match(mobilePattern)) {
+        document.getElementById("mobileError").innerText = "Enter 10-digit number";
+        isValid = false;
+    }
+
+    // subject
+    if (subject === "") {
+        document.getElementById("subjectError").innerText = "Subject is required";
+        isValid = false;
+    }
+
+    // message
+    if (message === "") {
+        document.getElementById("messageError").innerText = "Message is required";
+        isValid = false;
+    }
+
+    // success
+    if (isValid) {
+        alert("Form submitted successfully!");
+    }
+
+});
+</script>
+
+</body>
+</html>
